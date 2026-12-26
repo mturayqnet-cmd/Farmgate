@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | FarmGate Market</title>
+  <meta name="description" content="Your FarmGate dashboard: orders, products, menu and account.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1e6b3a">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/profiles.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <!-- Apply the saved colour theme, and the logo splash, before the page paints -->
+  <script>
+    document.documentElement.classList.remove("no-js");
+    try {
+      if (localStorage.getItem("fg-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      // Logo splash on the first page of a visit and after logging in or out (js/account.js)
+      if (!sessionStorage.getItem("fg-seen") || sessionStorage.getItem("fg-flash")) document.documentElement.classList.add("is-preloading");
+    } catch (e) { /* storage unavailable: keep the light theme */ }
+  </script>
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== LOGO SPLASH (shown by js/account.js) ===== -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1e6b3a"/><g class="preloader-leaf"><path d="M24 38V20" stroke="#f4a300" stroke-width="3" stroke-linecap="round"/><path d="M24 24c-7-1-10-7-10-12 6 0 10 5 10 12zM24 30c7-1 10-7 10-12-6 0-10 5-10 12z" fill="#f4a300"/></g><path d="M12 38h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <p class="preloader-name">Farm<span>Gate</span></p>
+      <p class="preloader-tag">Farm-to-street market</p>
+      <span class="preloader-bar"><span></span></span>
+      <p class="preloader-text">Fresh from the farm gate&hellip;</p>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD (built by js/dashboard.js for the signed-in member's role) ===== -->
+  <div id="dash-root">
+    <noscript>
+      <div class="dash-noscript"><h1>Your dashboard needs JavaScript</h1><p>Please turn on JavaScript, then <a href="login.html">log in</a> again.</p></div>
+    </noscript>
+  </div>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="overlay" data-close-panels></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-header">
+      <h2 id="cart-title">Your basket</h2>
+      <button class="icon-btn" type="button" data-close-panels aria-label="Close basket">&times;</button>
+    </div>
+    <div class="cart-progress">
+      <p id="cart-progress-text">Add Le 0 more for free delivery</p>
+      <div class="progress-bar"><span id="cart-progress-bar"></span></div>
+    </div>
+    <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+    <div class="cart-footer">
+      <p class="cart-line"><span>Subtotal</span><span id="cart-subtotal">Le 0</span></p>
+      <p class="cart-line"><span>Delivery</span><span id="cart-delivery">Le 0</span></p>
+      <p class="cart-line cart-line--total"><span>Total</span><span id="cart-total">Le 0</span></p>
+      <button class="btn btn--primary btn--block" type="button" id="checkout-btn">Place order request</button>
+      <button class="btn btn--outline btn--block btn--sm" type="button" id="clear-cart-btn">Empty basket</button>
+    </div>
+  </aside>
+
+  <!-- ===== QUICK VIEW MODAL (filled by js/cart.js) ===== -->
+  <div class="modal" id="quick-view" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button class="icon-btn modal-close" type="button" data-close-panels aria-label="Close product details">&times;</button>
+      <div class="modal-media"><img id="qv-img" src="images/favicon.svg" alt="" width="600" height="600"></div>
+      <div class="modal-body">
+        <span class="product-cat" id="qv-cat"></span>
+        <h2 id="qv-title">Product</h2>
+        <p class="rating"><span class="stars" id="qv-stars"></span><span id="qv-reviews"></span></p>
+        <p class="product-price"><strong id="qv-price"></strong> <del id="qv-old"></del><span id="qv-unit"></span></p>
+        <p id="qv-desc"></p>
+        <dl>
+          <dt>Farm</dt><dd id="qv-farm"></dd>
+          <dt>Bulk price</dt><dd id="qv-bulk"></dd>
+          <dt>Organic</dt><dd id="qv-organic"></dd>
+        </dl>
+        <div class="modal-buy">
+          <div class="qty">
+            <button type="button" id="qv-minus" aria-label="Decrease quantity">&minus;</button>
+            <output id="qv-qty" aria-label="Quantity">1</output>
+            <button type="button" id="qv-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn--primary" type="button" id="qv-add">Add to basket <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-auth.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/profiles.js" defer></script>
+  <script src="js/plans.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

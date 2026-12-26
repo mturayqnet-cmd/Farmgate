@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in or create an account | FarmGate Market</title>
+  <meta name="description" content="Log in or create a free FarmGate account as a buyer, farmer or street retailer.">
+  <meta name="theme-color" content="#1e6b3a">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/account.css">
+  <!-- Apply the saved colour theme, and the logo splash, before the page paints -->
+  <script>
+    document.documentElement.classList.remove("no-js");
+    try {
+      if (localStorage.getItem("fg-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      // Logo splash on the first page of a visit and after logging in or out (js/account.js)
+      if (!sessionStorage.getItem("fg-seen") || sessionStorage.getItem("fg-flash")) document.documentElement.classList.add("is-preloading");
+    } catch (e) { /* storage unavailable: keep the light theme */ }
+  </script>
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== LOGO SPLASH (shown by js/account.js) ===== -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1e6b3a"/><g class="preloader-leaf"><path d="M24 38V20" stroke="#f4a300" stroke-width="3" stroke-linecap="round"/><path d="M24 24c-7-1-10-7-10-12 6 0 10 5 10 12zM24 30c7-1 10-7 10-12-6 0-10 5-10 12z" fill="#f4a300"/></g><path d="M12 38h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <p class="preloader-name">Farm<span>Gate</span></p>
+      <p class="preloader-tag">Farm-to-street market</p>
+      <span class="preloader-bar"><span></span></span>
+      <p class="preloader-text">Fresh from the farm gate&hellip;</p>
+    </div>
+  </div>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <ul class="topbar-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+23288170277">088 170 277</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:llebbie232@gmail.com">llebbie232@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hubs open daily from 5:00 a.m.</li>
+      </ul>
+      <p class="topbar-note">Free delivery on orders over <strong>Le 900</strong></p>
+    </div>
+  </div>
+
+  <!-- ===== SITE HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="FarmGate Market, home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1e6b3a"/><path d="M24 38V20" stroke="#f4a300" stroke-width="3" stroke-linecap="round"/><path d="M24 24c-7-1-10-7-10-12 6 0 10 5 10 12zM24 30c7-1 10-7 10-12-6 0-10 5-10 12z" fill="#f4a300"/><path d="M12 38h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="brand-name">Farm<span>Gate</span><span class="brand-tag">Farm-to-street market</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Marketplace</a></li>
+          <li><a href="farmers.html">For Farmers</a></li>
+          <li><a href="vendors.html">Street Retailers</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-mobile-only"><button class="theme-toggle nav-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Light / dark mode</span></button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <a class="icon-btn account-btn" href="login.html" aria-label="Log in or create an account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="account-btn-label">Log in</span></a>
+        <button class="icon-btn cart-toggle" type="button" aria-label="Open basket" aria-controls="cart-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span class="cart-count" aria-hidden="true" hidden>0</span>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
+          <span class="bars"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== LOG IN / CREATE ACCOUNT (js/login.js) ===== -->
+    <section class="auth" aria-labelledby="auth-title">
+      <div class="container">
+        <div class="auth-layout">
+
+          <aside class="auth-visual" style="--auth-image: url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&amp;fit=crop&amp;w=1600&amp;q=75')">
+            <div>
+              <span class="subtitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 4 20 4c0 10-6 15-15 15z"/><path d="M5 19l8-8"/></svg>Welcome to FarmGate</span>
+              <h1 id="auth-title">One market for farmers, buyers and street retailers</h1>
+              <p class="auth-pitch" id="auth-pitch">Fresh food straight from the farm gate.</p>
+              <ul class="auth-benefits" id="auth-benefits"></ul>
+              <figure class="auth-quote">
+                <blockquote><p>&ldquo;I collect fresh stock at 5:30 every morning and my customers can taste the difference. FarmGate changed my stall.&rdquo;</p></blockquote>
+                <figcaption>Theresa Williams &middot; Mama Tee&rsquo;s Veg Stall, Big Market, Freetown</figcaption>
+              </figure>
+            </div>
+          </aside>
+
+          <div class="auth-card" id="auth-card">
+            <!-- Shown after "Continue with Google" when the account still needs a role, phone and hub -->
+            <div class="auth-linked" id="auth-linked" data-linked-only>
+              <span class="auth-linked-avatar" id="auth-linked-avatar" aria-hidden="true"></span>
+              <div class="auth-linked-text">
+                <span class="auth-linked-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="auth-linked-via">Signed in with Google</span></span>
+                <strong id="auth-linked-name"></strong>
+                <span id="auth-linked-email"></span>
+              </div>
+              <button class="text-btn" type="button" id="auth-linked-cancel">Use another account</button>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Log in or create an account">
+              <button class="auth-tab" type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true">Log in</button>
+              <button class="auth-tab" type="button" role="tab" id="tab-signup" aria-controls="panel-signup" aria-selected="false" tabindex="-1">Create account</button>
+            </div>
+
+            <fieldset class="auth-roles">
+              <legend>I am a</legend>
+              <div class="auth-role-grid">
+                <div class="auth-role"><input type="radio" name="auth-role" id="ar-buyer" value="buyer" checked><label for="ar-buyer"><span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1.6 9.1a2 2 0 0 1-2 1.6H7.6a2 2 0 0 1-2-1.6z"/><path d="M8.5 10L12 4l3.5 6"/><path d="M9 14v3M12 14v3M15 14v3"/></svg></span><strong>Buyer</strong><small>Shop fresh produce</small></label></div>
+                <div class="auth-role"><input type="radio" name="auth-role" id="ar-farmer" value="farmer"><label for="ar-farmer"><span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg></span><strong>Farmer</strong><small>Sell my harvest</small></label></div>
+                <div class="auth-role"><input type="radio" name="auth-role" id="ar-retailer" value="retailer"><label for="ar-retailer"><span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></span><strong>Street retailer</strong><small>Stock my stall</small></label></div>
+              </div>
+            </fieldset>
+
+            <!-- Log in -->
+            <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+              <h2>Welcome back</h2>
+              <p class="auth-lead" id="login-lead">Log in to your buyer account.</p>
+              <div class="form-alert form-alert--error" id="login-alert" role="alert" tabindex="-1" hidden></div>
+              <form class="form auth-form" id="login-form" novalidate>
+                <div class="form-group">
+                  <label for="login-email">Email address <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input class="input" type="email" id="login-email" name="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="login-email-error"></div>
+                  <p class="error-message" id="login-email-error" aria-live="polite"></p>
+                </div>
+                <div class="form-group">
+                  <label for="login-password">Password <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="input" type="password" id="login-password" name="login-password" autocomplete="current-password" required data-password aria-describedby="login-password-error"><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="login-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+                  <p class="error-message" id="login-password-error" aria-live="polite"></p>
+                </div>
+                <div class="auth-row">
+                  <label class="checkbox"><input type="checkbox" id="login-remember" name="remember" checked> <span>Keep me logged in</span></label>
+                  <button class="text-btn" type="button" id="forgot-btn" aria-expanded="false" aria-controls="forgot-help">Forgot password?</button>
+                </div>
+                <p class="auth-help" id="forgot-help" hidden>Call the FarmGate team on <a href="tel:+23288170277">088 170 277</a> or email <a href="mailto:llebbie232@gmail.com">llebbie232@gmail.com</a> from the address on your account, and we&rsquo;ll help you reset your password.</p>
+                <button class="btn btn--primary btn--block" type="submit" id="login-submit">Log in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </form>
+              <p class="auth-divider"><span>or</span></p>
+              <div class="auth-social">
+                <button class="btn-google" type="button" data-google><span class="btn-google-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><span class="btn-google-label">Continue with Google</span></button>
+              </div>
+              <p class="auth-switch">New to FarmGate? <button type="button" data-switch="signup">Create a free account</button></p>
+            </div>
+
+            <!-- Create account: 6 steps, one at a time (Google members skip email and password) -->
+            <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+              <h2 id="signup-title">Create your account</h2>
+              <p class="auth-lead" id="signup-lead">It&rsquo;s free and takes a minute.</p>
+              <div class="form-alert form-alert--error" id="signup-alert" role="alert" tabindex="-1" hidden></div>
+
+              <div class="wizard-progress">
+                <p class="wizard-count"><span id="su-count">Step 1 of 6</span><span class="wizard-role" id="su-role-chip">Buyer account</span></p>
+                <div class="wizard-bar" aria-hidden="true"><span id="su-bar"></span></div>
+                <ol class="wizard-dots" id="su-dots" aria-label="Sign-up steps"></ol>
+              </div>
+
+              <form class="form auth-form wizard" id="signup-form" novalidate aria-labelledby="su-step-title">
+                <div class="wizard-head">
+                  <h3 class="wizard-title" id="su-step-title" tabindex="-1">Choose your account type</h3>
+                  <p class="wizard-hint" id="su-step-hint"></p>
+                </div>
+
+                <!-- Step 1: account type, and the steps ahead for that role -->
+                <div class="wizard-step" data-step="role">
+                  <div id="su-role-slot"></div>
+                  <div class="wizard-roadmap-box">
+                    <p class="wizard-roadmap-title" id="su-roadmap-title">What you&rsquo;ll need</p>
+                    <ol class="wizard-roadmap" id="su-roadmap"></ol>
+                  </div>
+                </div>
+
+                <!-- Step 2: name -->
+                <div class="wizard-step" data-step="name" hidden>
+                <div class="form-group">
+                  <label for="su-name">Full name <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input class="input" type="text" id="su-name" name="name" autocomplete="name" maxlength="60" required aria-describedby="su-name-error"></div>
+                  <p class="error-message" id="su-name-error" aria-live="polite"></p>
+                </div>
+                </div>
+
+                <!-- Step 3: email and phone -->
+                <div class="wizard-step" data-step="contact" hidden>
+                  <div class="form-group" data-unlinked>
+                  <label for="su-email">Email address <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input class="input" type="email" id="su-email" name="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="su-email-error"></div>
+                  <p class="error-message" id="su-email-error" aria-live="polite"></p>
+                </div>
+                  <div class="form-group">
+                  <label for="su-phone">Phone number <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><input class="input" type="tel" id="su-phone" name="phone" autocomplete="tel" required placeholder="088 170 277" aria-describedby="su-phone-error"></div>
+                  <p class="error-message" id="su-phone-error" aria-live="polite"></p>
+                </div>
+                  <p class="wizard-note" data-unlinked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>We&rsquo;ll email you a link to <strong>verify this address</strong>. You can log in once it&rsquo;s verified.</span></p>
+                </div>
+
+                <!-- Step 4: pickup hub (buyer), farm (farmer) or stall (street retailer) -->
+                <div class="wizard-step" data-step="details" hidden>
+                <div class="form-row" data-for="farmer">
+                  <div class="form-group">
+                  <label for="su-farm">Farm name <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg><input class="input" type="text" id="su-farm" name="farm" maxlength="50" placeholder="e.g. Kamara Family Farm" aria-describedby="su-farm-error"></div>
+                  <p class="error-message" id="su-farm-error" aria-live="polite"></p>
+                </div>
+                  <div class="form-group">
+                  <label for="su-farm-area">Farming area <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select class="select" id="su-farm-area" name="farmArea" aria-describedby="su-farm-area-error"><option value="">Choose an area&hellip;</option></select></div>
+                  <p class="error-message" id="su-farm-area-error" aria-live="polite"></p>
+                </div>
+                </div>
+                <div class="form-row" data-for="retailer">
+                  <div class="form-group">
+                  <label for="su-stall">Stall name <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><input class="input" type="text" id="su-stall" name="stall" maxlength="50" placeholder="e.g. Fatu&rsquo;s Fresh Corner" aria-describedby="su-stall-error"></div>
+                  <p class="error-message" id="su-stall-error" aria-live="polite"></p>
+                </div>
+                  <div class="form-group">
+                  <label for="su-stall-area">Stall location <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select class="select" id="su-stall-area" name="stallArea" aria-describedby="su-stall-area-error"><option value="">Choose an area&hellip;</option></select></div>
+                  <p class="error-message" id="su-stall-area-error" aria-live="polite"></p>
+                </div>
+                </div>
+                <div data-for="retailer">
+                  <div class="form-group">
+                  <label for="su-stall-type">Type of stall <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><select class="select" id="su-stall-type" name="stallType" aria-describedby="su-stall-type-error"><option value="Market stall">Market stall</option><option value="Kiosk">Kiosk</option><option value="Mobile cart">Mobile cart</option><option value="Juice cart">Juice cart</option><option value="Street grill">Street grill</option><option value="Food stand">Food stand</option><option value="Fruit barrow">Fruit barrow</option></select></div>
+                  <p class="error-message" id="su-stall-type-error" aria-live="polite"></p>
+                </div>
+                </div>
+                <div data-for="buyer">
+                  <div class="form-group">
+                  <label for="su-hub">Nearest pickup hub <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select class="select" id="su-hub" name="hub" aria-describedby="su-hub-error"><option value="">Choose a hub&hellip;</option></select></div>
+                  <p class="error-message" id="su-hub-error" aria-live="polite"></p>
+                </div>
+                </div>
+                </div>
+
+                <!-- Step 5, farmers only: get the farm verified (optional) -->
+                <div class="wizard-step" data-step="verify" hidden>
+                  <fieldset class="choice-group">
+                    <legend class="choice-legend">Do you want to get your farm verified?</legend>
+                    <div class="choice-grid">
+                      <label class="choice-card"><input type="radio" name="verifyChoice" value="yes" id="vf-yes"><span class="choice-body"><span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><strong>Yes, verify my farm</strong><small>Get the green <em>Verified farm</em> badge, so buyers and street retailers trust you and order more.</small></span></label>
+                      <label class="choice-card"><input type="radio" name="verifyChoice" value="no" id="vf-no"><span class="choice-body"><span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong>Not now</strong><small>You can get verified later from Farm HQ.</small></span></label>
+                    </div>
+                    <p class="error-message" id="vf-choice-error" aria-live="polite"></p>
+                  </fieldset>
+                  <div class="verify-details" id="vf-details" hidden>
+                    <h4 class="verify-heading"><span>1</span>Upload your documents</h4>
+                    <div id="vf-docs"></div>
+                    <h4 class="verify-heading"><span>2</span>Pay the verification fee: <span data-verify-fee></span>, once</h4>
+                    <fieldset class="choice-group">
+                      <legend class="visually-hidden">How do you want to pay?</legend>
+                      <div class="choice-grid choice-grid--small">
+                        <label class="choice-card"><input type="radio" name="verifyPay" value="now" id="vf-pay-now"><span class="choice-body"><strong>Pay now</strong><small>By mobile money. You're verified as soon as the checks pass.</small></span></label>
+                        <label class="choice-card"><input type="radio" name="verifyPay" value="later" id="vf-pay-later"><span class="choice-body"><strong>Send me the payment details</strong><small>The FarmGate team messages you, and you pay later.</small></span></label>
+                      </div>
+                      <p class="error-message" id="vf-pay-error" aria-live="polite"></p>
+                    </fieldset>
+                    <div id="vf-pay-fields" hidden></div>
+                    <div id="vf-eligibility" aria-live="polite"></div>
+                  </div>
+                </div>
+
+                <!-- Step 5 (6 for farmers): password -->
+                <div class="wizard-step" data-step="password" hidden>
+                  <div class="form-group">
+                  <label for="su-password">Password <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="input" type="password" id="su-password" name="su-password" autocomplete="new-password" required data-password aria-describedby="su-password-error"><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="su-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="strength" id="su-strength" data-level="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="strength-text" id="su-strength-text">At least 8 characters, with a letter and a number.</p>
+                  <p class="error-message" id="su-password-error" aria-live="polite"></p>
+                </div>
+                  <div class="form-group">
+                  <label for="su-confirm">Confirm password <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="input" type="password" id="su-confirm" name="su-confirm" autocomplete="new-password" required data-password aria-describedby="su-confirm-error"><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="su-confirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+                  <p class="error-message" id="su-confirm-error" aria-live="polite"></p>
+                </div>
+                </div>
+
+                <!-- Step 6 (7 for farmers): check and finish -->
+                <div class="wizard-step" data-step="review" hidden>
+                  <dl class="wizard-review" id="su-review"></dl>
+                <div class="form-group">
+                  <label class="checkbox"><input type="checkbox" id="su-terms" name="terms" aria-describedby="su-terms-error"> <span>I agree to the FarmGate member terms and to be contacted about my account. <span class="required" aria-hidden="true">*</span></span></label>
+                  <p class="error-message" id="su-terms-error" aria-live="polite"></p>
+                </div>
+                </div>
+
+                <div class="wizard-nav">
+                  <button class="btn btn--outline" type="button" id="su-back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
+                  <button class="btn btn--primary" type="submit" id="signup-submit"><span id="signup-submit-label">Continue</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+              </form>
+
+              <div id="su-google" data-unlinked>
+                <p class="auth-divider"><span>or</span></p>
+                <div class="auth-social">
+                  <button class="btn-google" type="button" data-google><span class="btn-google-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><span class="btn-google-label">Sign up with Google</span></button>
+                </div>
+              </div>
+              <p class="auth-switch" data-unlinked>Already have an account? <button type="button" data-switch="login">Log in</button></p>
+            </div>
+
+            <!-- Check your email: after sign-up, or after Continue with Google ("Was this you?") -->
+            <div class="auth-message" id="panel-confirm" hidden>
+              <span class="auth-message-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <h2 id="confirm-title" tabindex="-1">Verify your email</h2>
+              <p class="auth-lead" id="confirm-lead">We&rsquo;ve sent a verification link to <strong id="confirm-email"></strong>. Click the link in the email to verify your account, and you&rsquo;ll be signed in.</p>
+              <ol class="auth-message-steps" id="confirm-steps">
+                <li>Open the email from <strong>FarmGate Market</strong></li>
+                <li>Click <strong>Verify my email</strong></li>
+                <li>You&rsquo;re in &mdash; welcome to FarmGate!</li>
+              </ol>
+              <div class="form-alert" id="confirm-alert" role="alert" tabindex="-1" hidden></div>
+              <button class="btn btn--outline btn--block" type="button" id="confirm-resend">Send the email again</button>
+              <p class="auth-switch" id="confirm-switch">Already verified? <button type="button" data-leave-message="login">Log in</button></p>
+            </div>
+
+            <!-- Choose a new password (after the reset email link) -->
+            <div id="panel-reset" hidden>
+              <h2 id="reset-title" tabindex="-1">Choose a new password</h2>
+              <p class="auth-lead">For <strong id="reset-email"></strong>. Use at least 8 characters, with a letter and a number.</p>
+              <div class="form-alert" id="reset-alert" role="alert" tabindex="-1" hidden></div>
+              <form class="form auth-form" id="reset-form" novalidate>
+                <div class="form-group">
+                  <label for="rs-password">New password <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="input" type="password" id="rs-password" name="rs-password" autocomplete="new-password" required data-password aria-describedby="rs-password-error"><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="rs-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+                  <p class="error-message" id="rs-password-error" aria-live="polite"></p>
+                </div>
+                <div class="form-group">
+                  <label for="rs-confirm">Confirm new password <span class="required" aria-hidden="true">*</span></label>
+                  <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input class="input" type="password" id="rs-confirm" name="rs-confirm" autocomplete="new-password" required data-password aria-describedby="rs-confirm-error"><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="rs-confirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+                  <p class="error-message" id="rs-confirm-error" aria-live="polite"></p>
+                </div>
+                <button class="btn btn--primary btn--block" type="submit" id="reset-submit">Save new password <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </form>
+            </div>
+
+            <!-- After the verification link: email verified, welcome -->
+            <div class="auth-message auth-message--verified" id="panel-verified" hidden>
+              <span class="auth-message-icon auth-message-icon--done" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <p class="auth-kicker">Email verified</p>
+              <h2 id="verified-title" tabindex="-1">Welcome to FarmGate, <span id="verified-name"></span>!</h2>
+              <p class="auth-lead" id="verified-lead"></p>
+              <div class="auth-promo" id="verified-promo"></div>
+              <button class="btn btn--primary btn--block" type="button" id="verified-go"><span id="verified-go-label">Open my account</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <button class="btn btn--outline btn--block" type="button" id="verified-shop">Browse the marketplace</button>
+            </div>
+
+            <!-- Shown while Supabase finishes signing in after Google or an email link -->
+            <div class="auth-message" id="panel-wait" hidden>
+              <span class="spinner spinner--lg" aria-hidden="true"></span>
+              <h2>Signing you in&hellip;</h2>
+              <p class="auth-lead">One moment while we open your FarmGate account.</p>
+            </div>
+
+            <p class="auth-secure" id="auth-secure" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Secured by Supabase Auth</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SITE FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-cta">
+      <div class="container footer-cta-inner">
+        <div>
+          <h2>Get this week's harvest prices</h2>
+          <p>Market prices for 40+ crops in your inbox every Monday.</p>
+        </div>
+        <form class="inline-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input class="input" type="email" id="newsletter-email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+          <button class="btn btn--accent" type="submit">Subscribe</button>
+          <p class="error-message" id="newsletter-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <section class="footer-about" aria-label="About FarmGate">
+        <a class="brand" href="index.html" aria-label="FarmGate Market, home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1e6b3a"/><path d="M24 38V20" stroke="#f4a300" stroke-width="3" stroke-linecap="round"/><path d="M24 24c-7-1-10-7-10-12 6 0 10 5 10 12zM24 30c7-1 10-7 10-12-6 0-10 5-10 12z" fill="#f4a300"/><path d="M12 38h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="brand-name">Farm<span>Gate</span><span class="brand-tag">Farm-to-street market</span></span>
+      </a>
+        <p>FarmGate connects farmers, buyers and street retailers so fresh food moves from the farm gate to every street corner at a fair price.</p>
+        <ul class="social" aria-label="Social media">
+          <li><a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a></li>
+          <li><a href="https://x.com/" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></li>
+          <li><a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a></li>
+        </ul>
+      </section>
+
+      <nav aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Quick links</h2>
+        <ul class="footer-links">
+          <li><a href="shop.html">Marketplace</a></li>
+          <li><a href="community.html">Farmers &amp; retailers</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="faq.html">Help &amp; FAQ</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-join">
+        <h2 id="footer-join">Join FarmGate</h2>
+        <ul class="footer-links">
+          <li><a href="farmers.html">Sell as a farmer</a></li>
+          <li><a href="vendors.html">Wholesale for retailers</a></li>
+          <li><a href="login.html?mode=signup&amp;role=buyer">Create a buyer account</a></li>
+          <li><a href="vendors.html#pickup">Pickup hubs</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Get in touch</h2>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>12 Wallace Johnson Street, Freetown</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+23288170277">088 170 277</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:llebbie232@gmail.com">llebbie232@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon&ndash;Sat: 6:00 a.m. &ndash; 8:00 p.m.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> FarmGate Market. All rights reserved.</p>
+      <p>Web Design 1 final project &middot; Photos from <a href="https://unsplash.com">Unsplash</a></p>
+    </div>
+  </footer>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="overlay" data-close-panels></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-header">
+      <h2 id="cart-title">Your basket</h2>
+      <button class="icon-btn" type="button" data-close-panels aria-label="Close basket">&times;</button>
+    </div>
+    <div class="cart-progress">
+      <p id="cart-progress-text">Add Le 900 more for free delivery</p>
+      <div class="progress-bar"><span id="cart-progress-bar"></span></div>
+    </div>
+    <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+    <div class="cart-footer">
+      <p class="cart-line"><span>Subtotal</span><span id="cart-subtotal">Le 0</span></p>
+      <p class="cart-line"><span>Delivery</span><span id="cart-delivery">Le 0</span></p>
+      <p class="cart-line cart-line--total"><span>Total</span><span id="cart-total">Le 0</span></p>
+      <button class="btn btn--primary btn--block" type="button" id="checkout-btn">Place order request</button>
+      <button class="btn btn--outline btn--block btn--sm" type="button" id="clear-cart-btn">Empty basket</button>
+    </div>
+  </aside>
+
+  <!-- ===== QUICK VIEW MODAL (filled by js/cart.js) ===== -->
+  <div class="modal" id="quick-view" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button class="icon-btn modal-close" type="button" data-close-panels aria-label="Close product details">&times;</button>
+      <div class="modal-media"><img id="qv-img" src="images/favicon.svg" alt="" width="600" height="600"></div>
+      <div class="modal-body">
+        <span class="product-cat" id="qv-cat"></span>
+        <h2 id="qv-title">Product</h2>
+        <p class="rating"><span class="stars" id="qv-stars"></span><span id="qv-reviews"></span></p>
+        <p class="product-price"><strong id="qv-price"></strong> <del id="qv-old"></del><span id="qv-unit"></span></p>
+        <p id="qv-desc"></p>
+        <dl>
+          <dt>Farm</dt><dd id="qv-farm"></dd>
+          <dt>Bulk price</dt><dd id="qv-bulk"></dd>
+          <dt>Organic</dt><dd id="qv-organic"></dd>
+        </dl>
+        <div class="modal-buy">
+          <div class="qty">
+            <button type="button" id="qv-minus" aria-label="Decrease quantity">&minus;</button>
+            <output id="qv-qty" aria-label="Quantity">1</output>
+            <button type="button" id="qv-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn--primary" type="button" id="qv-add">Add to basket <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-auth.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/profiles.js" defer></script>
+  <script src="js/plans.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/login.js" defer></script>
+</body>
+</html>
